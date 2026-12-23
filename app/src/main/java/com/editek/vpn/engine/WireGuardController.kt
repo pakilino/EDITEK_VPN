@@ -34,20 +34,7 @@ class WireGuardController(context: Context) {
     @WorkerThread
     @Throws(Exception::class)
     fun connect(configuration: String) {
-        require(configuration.isNotBlank()) { "WireGuard configuration is empty." }
-
-        val parsed = Config.parse(
-            ByteArrayInputStream(configuration.toByteArray(Charsets.UTF_8))
-        )
-
-        require(parsed.getPeers().isNotEmpty()) {
-            "WireGuard configuration must contain at least one peer."
-        }
-        require(parsed.getInterface().getAddresses().isNotEmpty()) {
-            "WireGuard interface must define at least one address."
-        }
-
-        // Do not log configuration or parsed keys.
+        val parsed = parseAndValidate(configuration)
         backend.setState(tunnel, Tunnel.State.UP, parsed)
     }
 
@@ -61,5 +48,28 @@ class WireGuardController(context: Context) {
 
     companion object {
         private const val TUNNEL_NAME = "editek"
+
+        @JvmStatic
+        fun parseAndValidate(configuration: String): Config {
+            require(configuration.isNotBlank()) { "WireGuard configuration is empty." }
+
+            val parsed = Config.parse(
+                ByteArrayInputStream(configuration.toByteArray(Charsets.UTF_8))
+            )
+
+            require(parsed.getPeers().isNotEmpty()) {
+                "WireGuard configuration must contain at least one peer."
+            }
+            require(parsed.getInterface().getAddresses().isNotEmpty()) {
+                "WireGuard interface must define at least one address."
+            }
+            require(parsed.getPeers().any { it.getEndpoint().isPresent }) {
+                "At least one WireGuard peer must define an endpoint."
+            }
+            require(parsed.getPeers().any { it.getAllowedIps().isNotEmpty() }) {
+                "At least one WireGuard peer must define allowed IP ranges."
+            }
+            return parsed
+        }
     }
 }
