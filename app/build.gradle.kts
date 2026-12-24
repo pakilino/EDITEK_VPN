@@ -45,5 +45,7 @@ android {
 dependencies {
     // Official WireGuard Android tunnel backend; runs userspace WireGuard without root.
     implementation("com.wireguard.android:tunnel:1.0.20260102")
+    // WorkerThread is a source-retained annotation; keep it compile-time only.
+    compileOnly("androidx.annotation:annotation:1.9.1")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
 }
