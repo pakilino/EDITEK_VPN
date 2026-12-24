@@ -44,6 +44,6 @@ android {
 
 dependencies {
     // Official WireGuard Android tunnel backend; runs userspace WireGuard without root.
-    implementation("com.wireguard.android:tunnel:1.0.20260315")
+    implementation("com.wireguard.android:tunnel:1.0.20260102")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
 }
