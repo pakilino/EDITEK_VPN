@@ -220,6 +220,10 @@ class MainActivity : Activity() {
 
         connectButton.isEnabled = hasConfig
         connectButton.text = if (connected) "DISCONNECT" else "CONNECT"
+
+        // Replacing a saved profile while its previous version is active can
+        // make the UI imply that the new profile is already in use.
+        importButton.isEnabled = !connected
     }
 
     private fun setBusy(busy: Boolean, message: String? = null) {
