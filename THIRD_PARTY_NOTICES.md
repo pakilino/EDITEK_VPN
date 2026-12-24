@@ -4,7 +4,7 @@
 
 EDITEK VPN currently integrates the official WireGuard Android tunnel library:
 
-- Maven coordinate: `com.wireguard.android:tunnel:1.0.20260315`
+- Maven coordinate: `com.wireguard.android:tunnel:1.0.20260102`
 - Upstream: https://github.com/WireGuard/wireguard-android
 - License: Apache License 2.0
 
