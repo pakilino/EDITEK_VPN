@@ -39,6 +39,9 @@ jobs:
           sdkmanager --version
           sdkmanager --list_installed
 
+      - name: Run unit tests
+        run: gradle --no-daemon :app:testDebugUnitTest
+
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
 
